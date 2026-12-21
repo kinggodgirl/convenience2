@@ -1,0 +1,476 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>뮤직드라마 〈불편한 편의점 2〉 관람 활동지</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/static/pretendard.min.css">
+<style>
+:root{--paper:#FBF6EC;--card:#FFFFFF;--ink:#1E2740;--sub:#5C6478;--line:#E4DCCB;--sign:#F0642F;--sign-d:#C94A1B;--mint:#1F9C82;--mint-bg:#E3F4EF;--warn:#C0392B;--warn-bg:#FBE9E6;--night:#1E2740;--yellow:#FFD45C}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:Pretendard,-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;font-size:16px;line-height:1.7;word-break:keep-all}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+.wrap{max-width:640px;margin:0 auto;padding:0 16px 96px}
+/* 간판 */
+.sign{background:var(--night);color:#fff;padding:18px 16px 0;position:sticky;top:0;z-index:5}
+.sign-in{max-width:640px;margin:0 auto}
+.sign small{display:block;color:var(--yellow);font-weight:700;letter-spacing:.14em;font-size:11px}
+.sign h1{margin:2px 0 10px;font-size:19px;line-height:1.3;font-weight:800}
+.awning{height:10px;background:repeating-linear-gradient(90deg,var(--sign) 0 22px,#fff 22px 44px);margin:0 -16px}
+.bar{height:6px;background:#39425E;border-radius:3px;overflow:hidden;margin-bottom:10px}
+.bar i{display:block;height:100%;width:0;background:var(--yellow);transition:width .3s}
+.barlabel{display:flex;justify-content:space-between;font-size:12px;color:#C9CEDD;margin-bottom:4px}
+/* 카드 */
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px 18px;margin-top:16px}
+.card h2{margin:0 0 4px;font-size:21px;line-height:1.35;font-weight:800}
+.card h3{margin:22px 0 6px;font-size:17px;font-weight:800}
+.tag{display:inline-block;background:var(--night);color:var(--yellow);font-size:12px;font-weight:700;border-radius:999px;padding:2px 10px;margin-bottom:8px}
+.lead{color:var(--sub);margin:0 0 6px}
+p{margin:10px 0}
+.read p{margin:10px 0}
+.read ul{margin:8px 0;padding-left:20px}
+.read li{margin:4px 0}
+.note{background:#FFF6DA;border-left:4px solid var(--yellow);padding:10px 12px;border-radius:6px;font-size:15px;margin:12px 0}
+.info{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;font-size:15px;margin:10px 0}
+.info dt{color:var(--sub);font-weight:700}.info dd{margin:0}
+.scene{border-top:1px dashed var(--line);padding:12px 0 2px;display:grid;grid-template-columns:34px 1fr;gap:10px}
+.scene b.n{width:30px;height:30px;border-radius:50%;background:var(--sign);color:#fff;display:grid;place-items:center;font-size:15px}
+.scene strong{display:block}
+.people{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:10px 0}
+.person{border:1px solid var(--line);border-radius:10px;padding:10px;font-size:14px;line-height:1.5}
+.person b{display:block;font-size:16px}
+.person em{font-style:normal;font-size:11px;font-weight:700;border-radius:4px;padding:1px 6px;margin-left:4px;vertical-align:2px}
+.p1 em{background:#E8ECF7;color:#34407A}.p2 em{background:#FFE6DB;color:var(--sign-d)}.pb{border-color:var(--mint);background:var(--mint-bg)}.pb em{background:var(--mint);color:#fff}
+/* 문항 */
+.q{border-top:2px solid var(--ink);margin-top:22px;padding-top:14px}
+.q .ql{font-weight:800;margin:0 0 10px}
+.q .ql span{color:var(--sign-d);margin-right:6px}
+.opts{display:grid;gap:8px}
+.opt{width:100%;text-align:left;background:#fff;border:1.5px solid var(--line);border-radius:10px;padding:12px 14px;min-height:48px;line-height:1.5}
+.opt.on{border-color:var(--ink);background:#F1F3FA;font-weight:700}
+.opt.ok{border-color:var(--mint);background:var(--mint-bg);font-weight:700}
+.opt.no{border-color:var(--warn);background:var(--warn-bg)}
+.opt:disabled{cursor:default;color:var(--ink);opacity:1}
+.ox{grid-template-columns:1fr 1fr}.ox .opt{text-align:center;font-size:22px;font-weight:800}
+.chips{display:flex;flex-wrap:wrap;gap:8px}.chips .opt{width:auto;border-radius:999px;padding:8px 14px;min-height:42px}
+.why{margin-top:10px;padding:10px 12px;border-radius:8px;font-size:15px;background:var(--mint-bg)}
+.why.bad{background:var(--warn-bg)}
+.ord .opt{display:grid;grid-template-columns:30px 1fr;gap:10px;align-items:center}
+.ord .num{width:28px;height:28px;border-radius:50%;border:1.5px dashed var(--sub);display:grid;place-items:center;font-weight:800;font-size:14px}
+.ord .opt.on .num{border:0;background:var(--ink);color:#fff}
+.link{background:none;border:0;color:var(--sub);text-decoration:underline;padding:8px 0;font-size:14px}
+textarea,input[type=text],input[type=password],input[type=number],select{width:100%;border:1.5px solid var(--line);border-radius:10px;padding:12px;background:#fff}
+textarea{min-height:110px;resize:vertical;line-height:1.6}
+textarea:focus,input:focus,select:focus,.opt:focus-visible,.btn:focus-visible{outline:3px solid var(--yellow);outline-offset:1px;border-color:var(--ink)}
+.cnt{font-size:13px;color:var(--sub);text-align:right;margin-top:4px}
+.stars{display:flex;gap:4px}.stars button{background:none;border:0;font-size:38px;line-height:1;color:#D9D2C2;padding:2px}.stars button.on{color:#F2B21B}
+.form{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px}.form label{font-size:13px;font-weight:700;color:var(--sub)}.form .full{grid-column:1/-1}
+/* 하단 버튼 */
+.nav{position:fixed;left:0;right:0;bottom:0;background:rgba(251,246,236,.96);border-top:1px solid var(--line);padding:10px 16px calc(10px + env(safe-area-inset-bottom))}
+.nav-in{max-width:640px;margin:0 auto;display:flex;gap:8px}
+.btn{flex:1;border:0;border-radius:12px;padding:14px;font-weight:800;background:var(--sign);color:#fff;min-height:52px}
+.btn.ghost{flex:0 0 auto;background:#fff;color:var(--ink);border:1.5px solid var(--line)}
+.btn:disabled{background:#D8D2C4;color:#8A8474;cursor:not-allowed}
+.hint{font-size:13px;color:var(--warn);margin:8px 0 0;min-height:20px}
+.pickkind{display:grid;gap:10px;margin-top:14px}
+.kind{text-align:left;background:#fff;border:1.5px solid var(--line);border-radius:12px;padding:16px}
+.kind b{font-size:18px;display:block}.kind span{color:var(--sub);font-size:14px}
+.kind.done{border-color:var(--mint);background:var(--mint-bg)}
+/* 영수증 */
+.receipt{font-variant-numeric:tabular-nums;border:1px dashed var(--ink);border-radius:6px;padding:16px;margin-top:14px;background:#fff}
+.receipt h3{margin:0 0 8px;text-align:center;letter-spacing:.2em}
+.receipt div{display:flex;justify-content:space-between;gap:12px;border-top:1px dashed var(--line);padding:6px 0;font-size:15px}
+.demo{background:var(--warn-bg);color:var(--warn);font-size:13px;font-weight:700;text-align:center;padding:6px}
+/* 교사용 */
+.tbl{width:100%;border-collapse:collapse;font-size:14px}.tbl th,.tbl td{border-bottom:1px solid var(--line);padding:8px 6px;text-align:left;vertical-align:top}
+.tbl th{font-size:12px;color:var(--sub)}
+.scroll{overflow-x:auto}
+.ans{font-size:13px;color:var(--sub);margin:2px 0}.ans b{color:var(--ink)}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}.row>*{flex:1;min-width:90px}
+.stat{display:flex;gap:8px;flex-wrap:wrap}.stat div{flex:1;min-width:90px;background:#F5F0E4;border-radius:10px;padding:10px;text-align:center}.stat b{display:block;font-size:22px}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div id="demo" class="demo" hidden>미리보기 모드입니다. 제출해도 서버에 저장되지 않습니다.</div>
+<header class="sign"><div class="sign-in">
+  <small>ALWAYS · 청파동 올웨이즈 편의점</small>
+  <h1 id="title">〈불편한 편의점 2〉 관람 활동지</h1>
+  <div id="prog" hidden><div class="barlabel"><span id="progL"></span><span id="progR"></span></div><div class="bar"><i id="progI"></i></div></div>
+  <div class="awning"></div>
+</div></header>
+<main class="wrap" id="app"></main>
+<div class="nav" id="nav" hidden><div class="nav-in">
+  <button class="btn ghost" id="prev" type="button">이전</button>
+  <button class="btn" id="next" type="button">다음</button>
+</div></div>
+
+<script>
+/* ───────── 설정: 응답 저장소 (비어 있으면 미리보기 모드) ───────── */
+const CFG = { url: "https://zlwelfgvfbacmpeqwnkx.supabase.co", key: "sb_publishable_V_wfXqbWJO7cjZmGAUeuOg_yFJmasqu", table: "pyeon2_responses", rpc: "pyeon2_teacher_list" };
+
+/* ───────── 활동지 내용 ───────── */
+const STEPS = {
+pre: [
+ { title:"활동 안내", blocks:[
+  {t:"read", h:`<span class="tag">사전 활동 · 1차시(45분)</span><h2>공연장에 가기 전에</h2>
+  <p class="lead">우리가 볼 공연은 '2편'입니다. 1편을 몰라도 재미있게 볼 수 있도록, 필요한 이야기를 미리 읽어 둡니다.</p>
+  <h3>오늘의 학습 목표</h3><ul>
+  <li>원작 소설과 공연 형식(뮤직드라마)을 설명할 수 있다.</li>
+  <li>1편의 줄거리와 인물을 알고, 2편의 배경을 이해한다.</li>
+  <li>공연 관람 예절을 알고 지킬 수 있다.</li></ul>
+  <dl class="info"><dt>관련 교과</dt><dd>국어(문학·매체), 도덕(타인과의 관계), 진로</dd>
+  <dt>공연</dt><dd>뮤직드라마 〈불편한 편의점 2〉</dd>
+  <dt>장소</dt><dd>부산 KNN시어터 (해운대구 센텀서로 30, KNN타워 지하 1층)</dd>
+  <dt>관람 시간</dt><dd>약 95분</dd></dl>
+  <div class="note">읽을거리를 읽고 문제를 풀면 '다음'으로 넘어갈 수 있습니다. 직접 쓰는 것은 짧은 글 두 번뿐입니다.</div>`}
+ ]},
+ { title:"작품 알기", blocks:[
+  {t:"read", h:`<span class="tag">1 / 7</span><h2>어떤 작품일까?</h2>
+  <h3>원작은 소설입니다</h3>
+  <p>〈불편한 편의점〉은 김호연 작가가 2021년에 펴낸 장편소설입니다. 서울 청파동 골목의 작은 편의점에서 벌어지는 이웃들의 이야기로, 150만 부가 넘게 팔리고 여러 나라 말로 번역되었습니다. 독자들의 사랑에 힘입어 2022년에 2편이 나왔습니다.</p>
+  <h3>소설이 무대로</h3>
+  <p>극단 지우가 이 소설을 공연으로 만들어 2023년에 1편을 처음 올렸고, 이어서 2편을 만들었습니다. 같은 이야기라도 책은 <b>글</b>로, 공연은 <b>배우의 몸과 목소리, 무대, 조명, 음악</b>으로 전합니다. 이렇게 한 작품을 다른 매체로 옮기는 일을 '각색'이라고 합니다.</p>
+  <h3>'뮤직드라마'란?</h3>
+  <p>이 공연은 스스로를 '뮤직드라마'라고 부릅니다. 대사로 이야기를 끌고 가는 연극에 가깝지만, 인물의 마음이 커지는 순간에 노래가 더해집니다. 노래와 춤이 중심인 뮤지컬보다 노래의 비중이 작고, 말로 주고받는 장면이 많습니다.</p>`},
+  {t:"mcq", id:"a1", q:"〈불편한 편의점〉의 원작에 대한 설명으로 알맞은 것은?", opts:["김호연 작가가 쓴 장편소설이다","인기 웹툰을 책으로 옮긴 것이다","실제 편의점 사장의 일기이다"], a:0, why:"원작은 김호연 작가의 장편소설이고, 이것을 무대에 맞게 각색한 것이 오늘 볼 공연입니다."},
+  {t:"mcq", id:"a2", q:"'뮤직드라마'에 대한 설명으로 알맞은 것은?", opts:["처음부터 끝까지 노래로만 진행된다","대사가 중심이고, 중요한 순간에 노래가 더해진다","음악 없이 대사로만 진행된다"], a:1, why:"연극처럼 대사가 중심이고, 인물의 감정이 커지는 대목에서 노래가 나옵니다."}
+ ]},
+ { title:"1편 따라잡기", blocks:[
+  {t:"read", h:`<span class="tag">2 / 7</span><h2>1편에서는 무슨 일이 있었을까?</h2>
+  <p class="lead">2편은 1편의 주인공 '독고'가 떠난 뒤의 이야기입니다. 독고가 누구였는지 알아야 2편이 보입니다.</p>
+  <div class="scene"><b class="n">1</b><div><strong>잃어버린 지갑</strong>정년퇴직한 역사 선생님 염영숙 여사는 청파동에서 작은 편의점 '올웨이즈'를 운영합니다. 어느 날 서울역에서 지갑을 잃어버립니다.</div></div>
+  <div class="scene"><b class="n">2</b><div><strong>지갑을 찾아 준 노숙인</strong>지갑을 주워 지키고 있던 사람은 서울역에서 노숙하던 덩치 큰 사내 '독고'였습니다. 염 여사는 고마운 마음에 도시락을 대접하고, 얼마 뒤 편의점 야간 아르바이트를 맡깁니다.</div></div>
+  <div class="scene"><b class="n">3</b><div><strong>불편한 알바생</strong>독고는 알코올성 치매로 과거를 기억하지 못하고 말도 어눌합니다. 직원들과 손님들은 처음에 그를 불편해하고 의심합니다.</div></div>
+  <div class="scene"><b class="n">4</b><div><strong>달라지는 사람들</strong>독고는 서툴지만 사람들의 이야기를 끝까지 들어 줍니다. 취업 준비에 지친 알바생 시현, 아들과 말이 통하지 않아 속상한 선숙, 회사와 집에서 설 자리를 잃은 가장 경만이 독고와 이야기를 나누며 조금씩 달라집니다. 희곡 작가 인경은 이 편의점과 독고를 지켜보며 작품을 씁니다.</div></div>
+  <div class="scene"><b class="n">5</b><div><strong>떠나는 독고</strong>사람들을 돕는 동안 독고도 잃었던 기억을 조금씩 되찾습니다. 그리고 자신의 과거를 마주하기 위해 편의점을 떠납니다.</div></div>
+  <h3>그런데 왜 '불편한' 편의점일까?</h3>
+  <p>올웨이즈는 물건 종류도 적고 행사도 적은 데다, 말이 어눌한 알바생까지 있어서 손님들에게 '불편한 편의점'이라고 불렸습니다. 그런데 사람들은 자꾸 그곳을 찾습니다. 물건을 사기에는 불편해도, <b>마음은 편해지는 곳</b>이었기 때문입니다.</p>
+  <div class="note">위 줄거리는 원작 소설을 바탕으로 정리한 것입니다. 공연에서는 일부가 다르게 표현될 수 있습니다.</div>`},
+  {t:"order", id:"b1", q:"1편의 사건을 일어난 순서대로 눌러 보세요.", items:["염 여사가 서울역에서 지갑을 잃어버린다","독고가 지갑을 찾아 돌려준다","독고가 편의점 야간 알바를 시작한다","독고가 기억을 되찾고 편의점을 떠난다"], why:"지갑 → 만남 → 야간 알바 → 떠남의 순서입니다. 2편은 이 마지막 장면에서 1년 반이 지난 뒤 시작합니다."},
+  {t:"ox", id:"b2", q:"독고는 처음부터 손님과 직원들에게 환영받았다.", a:false, why:"처음에는 노숙인이었던 독고를 불편해하고 의심하는 사람이 많았습니다."},
+  {t:"ox", id:"b3", q:"독고는 과거의 기억을 잃은 상태로 편의점에서 일하기 시작했다.", a:true, why:"독고는 알코올성 치매로 자신이 누구였는지 기억하지 못했습니다."},
+  {t:"ox", id:"b4", q:"'불편한 편의점'이라는 별명은 편의점이 너무 넓어서 붙었다.", a:false, why:"물건과 행사가 적고 알바생이 어눌해서 붙은 별명입니다. 하지만 마음은 편해지는 곳이었습니다."}
+ ]},
+ { title:"인물 관계", blocks:[
+  {t:"read", h:`<span class="tag">3 / 7</span><h2>누가 나올까?</h2>
+  <h3>1편의 사람들</h3>
+  <div class="people">
+   <div class="person p1"><b>독고<em>1편</em></b>기억을 잃은 야간 알바. 2편에는 떠나고 없지만 모두가 그를 기억합니다.</div>
+   <div class="person p1"><b>시현<em>1편</em></b>취업을 준비하던 알바생. 독고에게 편의점 일을 가르쳤습니다.</div>
+   <div class="person p1"><b>선숙<em>1편</em></b>생계를 위해 일하는 알바생. 아들 때문에 속을 끓였습니다.</div>
+   <div class="person p1"><b>경만<em>1편</em></b>지친 가장인 단골손님. 야외 테이블에서 위로를 얻었습니다.</div>
+  </div>
+  <h3>1편에서 2편으로 이어지는 사람들</h3>
+  <div class="people">
+   <div class="person pb"><b>인경<em>연결</em></b>희곡 작가. 독고를 지켜본 경험으로 연극 〈불편한 편의점〉을 씁니다.</div>
+   <div class="person pb"><b>영숙(염 여사)<em>연결</em></b>편의점을 만든 사람. 2편에서는 아들에게 사장 자리를 맡깁니다.</div>
+  </div>
+  <h3>2편에서 새로 만나는 사람들</h3>
+  <div class="people">
+   <div class="person p2"><b>근배<em>2편</em></b>무명 배우. 새 야간 알바. 엉뚱한 농담을 잘합니다.</div>
+   <div class="person p2"><b>민식<em>2편</em></b>염 여사의 아들이자 새 사장. 돈이 되는지를 먼저 따집니다.</div>
+   <div class="person p2"><b>소진<em>2편</em></b>3년째 취업을 준비하는 청년.</div>
+   <div class="person p2"><b>민규<em>2편</em></b>세상 밖으로 잘 나오지 못하던 고등학생.</div>
+   <div class="person p2"><b>근성<em>2편</em></b>근배가 속한 극단의 대표.</div>
+  </div>`},
+  {t:"mcq", id:"c1", q:"1편과 2편에 모두 나와서 두 이야기를 이어 주는 인물은?", opts:["독고","인경","소진"], a:1, why:"작가 인경은 1편에서 독고를 지켜보았고, 2편에서는 그 경험으로 연극을 만듭니다."},
+  {t:"mcq", id:"c2", q:"2편에서 편의점의 새 사장이 된 사람은?", opts:["염 여사의 아들 민식","야간 알바 근배","극단 대표 근성"], a:0, why:"어머니 영숙을 대신해 아들 민식이 사장이 됩니다."},
+  {t:"mcq", id:"c3", q:"2편의 새 야간 알바 근배의 원래 직업은?", opts:["작가","배우","요리사"], a:1, why:"근배는 무명 배우입니다. 왜 배우가 편의점에서 일하게 됐는지는 다음 장에서 알아봅니다."}
+ ]},
+ { title:"2편의 배경", blocks:[
+  {t:"read", h:`<span class="tag">4 / 7</span><h2>1년 반 뒤, 달라진 편의점</h2>
+  <p>2편은 독고가 떠나고 1년 반이 지난 때에서 시작합니다. 그 사이 세상에는 코로나19가 지나갔습니다.</p>
+  <h3>코로나19 시기는 어땠을까?</h3>
+  <p>2020년부터 사람들은 마스크를 쓰고 서로 거리를 두어야 했습니다. 학교는 원격 수업을 했고, 가게들은 손님이 줄어 문을 닫기도 했습니다. 공연장도 문을 닫아 배우들은 설 무대를 잃었습니다. 여러분이 초등학교 저학년이던 때의 일입니다.</p>
+  <h3>다른 의미로 '불편해진' 편의점</h3>
+  <p>새 사장 민식은 편의점을 돈벌이로만 봅니다. 1편의 편의점이 '물건 사기엔 불편해도 마음은 편한 곳'이었다면, 2편의 편의점은 <b>사람의 온기가 빠져서 마음이 불편한 곳</b>이 되어 갑니다.</p>
+  <h3>배우가 편의점에 온 까닭</h3>
+  <p>근배는 인경이 쓴 연극 〈불편한 편의점〉에서 독고 역을 맡은 배우입니다. 그런데 작가 인경은 근배가 독고를 제대로 이해하지 못했다고 생각합니다. 근배는 독고를 진짜로 이해하기 위해, 독고가 일했던 바로 그 편의점에서 야간 알바를 시작합니다.</p>
+  <div class="note">그래서 2편은 '연극 속에 연극이 들어 있는' 이야기입니다. 무대 위 배우가, 배우 역할을 연기합니다.</div>`},
+  {t:"mcq", id:"d1", q:"근배가 올웨이즈 편의점에서 야간 알바를 시작한 가장 큰 이유는?", opts:["편의점을 물려받으려고","자신이 맡은 '독고' 역을 제대로 이해하려고","민식과 친구가 되려고"], a:1, why:"배우 근배는 독고라는 인물을 이해하기 위해 독고의 자리에 직접 서 봅니다."},
+  {t:"pick", id:"d2", q:"코로나19 시기에 나에게 힘이 되어 준 것은? (모두 선택)", multi:true, opts:["가족","친구","선생님","반려동물","게임·영상","책·음악","잘 기억나지 않는다"]},
+  {t:"line", id:"d3", q:"코로나19 시기 하면 떠오르는 장면을 한 줄로 써 보세요.", ph:"예: 마스크를 쓰고 한 칸씩 띄어 앉았던 급식실", min:8, max:80}
+ ]},
+ { title:"관람 포인트", blocks:[
+  {t:"read", h:`<span class="tag">5 / 7</span><h2>이것을 눈여겨보세요</h2>
+  <div class="scene"><b class="n">1</b><div><strong>근배의 농담</strong>근배는 썰렁한 농담을 자주 합니다. 그 농담이 누구의 마음을, 어느 순간에 여는지 지켜보세요.</div></div>
+  <div class="scene"><b class="n">2</b><div><strong>달라지는 사람들</strong>민식, 소진, 민규는 처음과 끝이 다릅니다. 무엇이 그들을 바꾸는지 찾아보세요.</div></div>
+  <div class="scene"><b class="n">3</b><div><strong>노래가 시작되는 순간</strong>대사로 하던 이야기가 노래로 바뀌는 때가 있습니다. 왜 그 장면에서 노래를 택했을지 생각해 보세요.</div></div>
+  <div class="scene"><b class="n">4</b><div><strong>여러 역을 맡는 배우</strong>소극장 공연에서는 한 배우가 여러 인물을 연기하기도 합니다. 목소리와 몸짓이 어떻게 달라지는지 보세요.</div></div>
+  <h3>공연이 던지는 질문</h3>
+  <p>이 공연의 홍보 문구는 <b>"내 인생의 클라이맥스는 언제였을까?"</b>입니다. '클라이맥스'는 이야기에서 가장 긴장이 높고 중요한 대목을 말합니다. 공연을 보고 나서 여러분도 이 질문에 답하게 됩니다.</p>`},
+  {t:"pick", id:"e1", q:"네 가지 관람 포인트 중 가장 궁금한 것 하나를 고르세요.", opts:["근배의 농담","달라지는 사람들","노래가 시작되는 순간","여러 역을 맡는 배우"]},
+  {t:"mcq", id:"e2", q:"이야기에서 '클라이맥스'가 뜻하는 것은?", opts:["이야기가 시작되는 첫 장면","가장 긴장이 높고 중요한 대목","이야기가 끝난 뒤의 뒷이야기"], a:1, why:"국어 시간에 배우는 '절정'과 같은 말입니다."}
+ ]},
+ { title:"관람 예절", blocks:[
+  {t:"read", h:`<span class="tag">6 / 7</span><h2>소극장에서는 이렇게</h2>
+  <p>KNN시어터는 280석 규모의 극장입니다. 무대와 객석이 가까워서 배우의 표정이 잘 보이고, 반대로 <b>객석의 작은 소리와 불빛도 배우에게 그대로 전해집니다.</b></p>
+  <ul>
+  <li><b>자리</b> 정해진 좌석에 앉습니다. 공연 중에 나가면 다시 들어오기 어려우니 화장실은 미리 다녀옵니다.</li>
+  <li><b>휴대전화</b> 전원을 끄거나 무음으로 하고 가방에 넣습니다. 화면 불빛만으로도 주변 관객과 배우에게 방해가 됩니다.</li>
+  <li><b>촬영·녹음</b> 공연 중에는 할 수 없습니다. 공연은 창작자의 저작물입니다.</li>
+  <li><b>음식</b> 객석에서는 먹지 않습니다.</li>
+  <li><b>대화</b> 옆 친구와의 이야기는 공연이 끝난 뒤에 합니다.</li>
+  <li><b>반응</b> 웃기면 웃고, 좋으면 박수를 칩니다. 배우는 관객의 반응에서 힘을 얻습니다.</li>
+  <li><b>커튼콜</b> 공연이 끝나고 배우들이 인사할 때 큰 박수로 답합니다.</li></ul>`},
+  {t:"ox", id:"f1", q:"휴대전화는 무음으로만 해 두면 공연 중에 화면을 봐도 괜찮다.", a:false, why:"어두운 객석에서는 화면 불빛이 주변 관객과 배우에게 크게 보입니다."},
+  {t:"ox", id:"f2", q:"재미있는 장면에서 소리 내어 웃는 것은 예절에 어긋난다.", a:false, why:"웃음과 박수는 좋은 반응입니다. 배우에게 힘이 됩니다."},
+  {t:"ox", id:"f3", q:"공연 중 기억하고 싶은 장면은 사진으로 찍어 두어도 된다.", a:false, why:"공연 중 촬영과 녹음은 할 수 없습니다."},
+  {t:"ox", id:"f4", q:"화장실은 공연이 시작되기 전에 다녀오는 것이 좋다.", a:true, why:"공연 중에 나가면 다시 들어오기 어렵고, 다른 관객의 관람도 방해합니다."},
+  {t:"ox", id:"f5", q:"공연이 끝나고 배우들이 인사할 때는 박수로 답한다.", a:true, why:"이 인사를 '커튼콜'이라고 합니다."}
+ ]},
+ { title:"기대평", blocks:[
+  {t:"read", h:`<span class="tag">7 / 7</span><h2>마지막으로</h2><p class="lead">오늘 읽은 내용을 떠올리며 답해 주세요.</p>`},
+  {t:"pick", id:"g1", q:"공연에서 가장 만나 보고 싶은 인물은?", opts:["근배","인경","영숙(염 여사)","민식","소진","민규"]},
+  {t:"line", id:"g2", q:"공연에 대한 기대를 한 줄로 써 보세요.", ph:"예: 근배의 농담이 얼마나 썰렁한지 직접 확인하고 싶다", min:8, max:80}
+ ]}
+],
+post: [
+ { title:"활동 안내", blocks:[
+  {t:"read", h:`<span class="tag">사후 활동 · 1차시(45분)</span><h2>공연을 보고 나서</h2>
+  <p class="lead">무대에서 본 것을 되짚고, 그 이야기를 나의 삶과 이어 봅니다.</p>
+  <h3>오늘의 학습 목표</h3><ul>
+  <li>공연의 내용과 인물의 변화를 정리할 수 있다.</li>
+  <li>작품이 전하는 뜻을 자신의 말로 설명할 수 있다.</li>
+  <li>작품에서 얻은 생각을 나의 생활과 진로에 연결할 수 있다.</li></ul>
+  <dl class="info"><dt>관련 교과</dt><dd>국어(문학·매체), 도덕(타인과의 관계), 진로</dd></dl>
+  <div class="note">선택형 문항이 대부분이고, 글로 쓰는 문항은 세 개입니다. 정답이 없는 문항은 솔직하게 답하면 됩니다.</div>`}
+ ]},
+ { title:"장면 되짚기", blocks:[
+  {t:"read", h:`<span class="tag">1 / 6</span><h2>무대에서 무엇을 보았나요?</h2>
+  <p>공연을 떠올리며 기본 내용부터 확인합니다.</p>`},
+  {t:"mcq", id:"h1", q:"근배가 편의점 야간 알바를 하게 된 까닭은?", opts:["자신이 맡은 독고 역을 이해하기 위해서","편의점을 사들이기 위해서","염 여사의 부탁을 받아서"], a:0, why:"배우 근배는 독고를 이해하려고 독고가 일하던 자리에 섰습니다."},
+  {t:"mcq", id:"h2", q:"2편에서 편의점이 '불편한 공간'이 된 가장 큰 이유는?", opts:["가게가 너무 좁아져서","새 사장이 이익만 앞세워서","손님이 너무 많아져서"], a:1, why:"민식이 수익을 가장 먼저 따지면서 편의점에서 사람의 온기가 줄었습니다."},
+  {t:"mcq", id:"h3", q:"연극 〈불편한 편의점〉을 쓴 작가로 나오는 인물은?", opts:["소진","인경","근성"], a:1, why:"인경은 1편에서 독고를 지켜본 경험으로 작품을 씁니다."},
+  {t:"pick", id:"h4", q:"공연을 보는 동안 느낀 감정을 모두 고르세요.", multi:true, opts:["웃겼다","뭉클했다","따뜻했다","답답했다","놀랐다","지루했다","내 이야기 같았다"]},
+  {t:"pick", id:"h5", q:"가장 인상 깊었던 무대 요소는?", opts:["배우의 연기","노래와 음악","무대 장치와 소품","조명","대사"]}
+ ]},
+ { title:"인물의 변화", blocks:[
+  {t:"read", h:`<span class="tag">2 / 6</span><h2>사람은 어떻게 달라질까?</h2>
+  <p>이야기 속 인물은 처음과 끝이 다릅니다. 그 차이를 '인물의 변화'라고 하고, 변화가 일어나는 이유를 찾는 것이 작품을 깊이 읽는 방법입니다.</p>
+  <div class="people">
+   <div class="person p2"><b>민식</b>편의점을 돈으로만 보던 사장</div>
+   <div class="person p2"><b>소진</b>3년째 취업에 떨어지며 지쳐 가던 청년</div>
+   <div class="person p2"><b>민규</b>세상 밖으로 나오지 못하던 고등학생</div>
+   <div class="person p2"><b>근배</b>독고를 이해하지 못하던 배우</div>
+  </div>
+  <p>이들을 바꾼 것은 거창한 사건이 아니었습니다. 근배가 건넨 <b>엉뚱한 농담 한마디, 먼저 건넨 인사, 끝까지 들어 준 시간</b>이었습니다. 그리고 남을 돕는 동안 근배 자신도 달라집니다. 1편의 독고가 그랬던 것과 같습니다.</p>`},
+  {t:"pick", id:"i1", q:"가장 마음이 간 인물은?", opts:["근배","민식","소진","민규","인경","영숙(염 여사)"]},
+  {t:"pick", id:"i2", q:"그 인물을 변하게 한 것은 무엇이라고 생각하나요? (모두 선택)", multi:true, opts:["누군가의 농담과 웃음","자기 이야기를 들어 준 사람","믿어 주는 한마디","스스로 낸 용기","함께 보낸 시간"]},
+  {t:"text", id:"i3", q:"가장 기억에 남는 장면과 그 이유를 써 보세요. (2~3문장)", ph:"어떤 장면이었는지, 왜 기억에 남는지 써 주세요.", min:40}
+ ]},
+ { title:"작품의 뜻", blocks:[
+  {t:"read", h:`<span class="tag">3 / 6</span><h2>'불편함'을 다시 생각하기</h2>
+  <h3>두 가지 불편함</h3>
+  <p>1편의 편의점은 물건과 행사가 적어서 <b>몸이 불편한 곳</b>이었지만 마음은 편했습니다. 2편의 편의점은 이익만 따지느라 <b>마음이 불편한 곳</b>이 되었습니다. 편의점을 다시 편한 곳으로 만든 것은 새 물건이나 할인이 아니라 사람이었습니다.</p>
+  <h3>농담의 힘</h3>
+  <p>근배의 농담은 대단히 웃기지 않습니다. 그래도 힘이 있는 까닭은, 농담이 "나는 당신에게 관심이 있어요"라는 말을 대신하기 때문입니다. 얼어붙은 사이에서는 무거운 위로보다 가벼운 말 한마디가 먼저 문을 엽니다.</p>
+  <h3>작은 친절은 이어진다</h3>
+  <p>염 여사의 친절이 독고를 바꾸었고, 독고의 친절이 이웃을 바꾸었으며, 그 이야기가 인경의 연극이 되어 근배를 편의점으로 이끌었습니다. 한 사람의 작은 친절이 다음 사람에게 건너가는 것, 이것이 두 편을 꿰는 줄기입니다.</p>`},
+  {t:"mcq", id:"j1", q:"이 작품이 전하려는 뜻과 가장 가까운 것은?", opts:["편의점은 물건이 많아야 성공한다","작은 친절과 관심이 사람을 바꾼다","농담은 상황을 가리지 않고 많이 할수록 좋다"], a:1, why:"염 여사에서 독고로, 독고에서 이웃으로, 다시 근배로 이어진 것은 작은 친절이었습니다."},
+  {t:"pick", id:"j2", q:"사전 활동에서 읽은 1편의 '불편함'과 공연에서 본 2편의 '불편함' 중, 나에게 더 불편한 것은?", opts:["물건과 행사가 적은 불편함","사람의 온기가 없는 불편함","둘 다 비슷하다"]},
+  {t:"pick", id:"j3", q:"우리 반에 가장 필요한 것은 무엇일까요?", opts:["먼저 건네는 인사","분위기를 푸는 농담","끝까지 들어 주기","믿어 주는 말"]}
+ ]},
+ { title:"나에게 묻기", blocks:[
+  {t:"read", h:`<span class="tag">4 / 6</span><h2>내 인생의 클라이맥스</h2>
+  <p>공연은 "내 인생의 클라이맥스는 언제였을까?"라고 묻습니다. 클라이맥스가 꼭 상을 받거나 1등을 한 순간일 필요는 없습니다. 처음으로 혼자 해낸 일, 누군가에게 고맙다는 말을 들은 날, 무언가에 푹 빠져 있던 시간도 클라이맥스가 될 수 있습니다.</p>
+  <p>아직 오지 않았다고 느낀다면, 앞으로 맞이하고 싶은 클라이맥스를 써도 좋습니다.</p>`},
+  {t:"pick", id:"k1", q:"나의 클라이맥스는?", opts:["이미 지나갔다","지금이다","아직 오지 않았다"]},
+  {t:"text", id:"k2", q:"내 인생의 클라이맥스는 언제였나요? 또는 언제이기를 바라나요? (2~3문장)", ph:"그때 무슨 일이 있었는지(있기를 바라는지), 왜 그 순간인지 써 주세요.", min:40},
+  {t:"read", h:`<h3>이번 주의 작은 친절</h3><p>근배처럼, 이번 주에 내가 실천할 작은 친절을 하나 정합니다. 크고 멋진 일보다 <b>정말로 할 수 있는 일</b>을 고르세요.</p>`},
+  {t:"pick", id:"k3", q:"누구에게 실천할까요?", opts:["가족","친구","선생님","잘 모르는 사람","나 자신"]},
+  {t:"text", id:"k4", q:"무엇을, 언제 할지 구체적으로 써 보세요. (1~2문장)", ph:"예: 내일 아침 등굣길에 경비 선생님께 먼저 인사하기", min:20}
+ ]},
+ { title:"배우라는 일", blocks:[
+  {t:"read", h:`<span class="tag">5 / 6</span><h2>남이 되어 보는 직업</h2>
+  <p>근배는 독고를 연기하기 위해 독고가 일하던 편의점에서 밤을 새웠습니다. 실제 배우들도 맡은 인물을 이해하려고 그 사람의 직업을 체험하거나, 비슷한 사람을 만나 이야기를 듣습니다. 이것을 '역할 연구'라고 합니다.</p>
+  <p>공연 한 편에는 배우 말고도 많은 사람이 일합니다. 이야기를 쓰는 <b>작가</b>, 전체를 이끄는 <b>연출가</b>, 노래를 만드는 <b>작곡가</b>, 무대를 꾸미는 <b>무대 디자이너</b>, 빛을 다루는 <b>조명 디자이너</b>, 소리를 맡는 <b>음향 감독</b>, 공연을 알리는 <b>기획·홍보 담당자</b>가 함께 한 편을 만듭니다.</p>
+  <p>남이 되어 보는 일은 배우만의 것이 아닙니다. 다른 사람의 자리에 서서 생각해 보는 것은 어떤 일을 하든 필요한 힘입니다.</p>`},
+  {t:"pick", id:"l1", q:"공연을 만드는 일 중 내가 해 보고 싶은 것은?", opts:["배우","작가","연출가","작곡가","무대·조명·음향","기획·홍보","관객으로 충분하다"]},
+  {t:"pick", id:"l2", q:"근배처럼 직접 그 자리에 서서 이해해 보고 싶은 사람은?", opts:["부모님","선생님","친구","동생이나 형·누나·언니·오빠","편의점 알바생","떠오르지 않는다"]}
+ ]},
+ { title:"한 줄 평", blocks:[
+  {t:"read", h:`<span class="tag">6 / 6</span><h2>나의 평가</h2><p class="lead">관객으로서 이 공연을 평가해 주세요.</p>`},
+  {t:"stars", id:"m1", q:"이 공연에 별점을 준다면?"},
+  {t:"line", id:"m2", q:"한 줄 평을 써 보세요.", ph:"예: 썰렁한 농담이 이렇게 따뜻할 수 있다니", min:8, max:80},
+  {t:"pick", id:"m3", q:"이 공연을 누구에게 추천하고 싶나요?", opts:["가족","친구","선생님","요즘 지친 사람","추천하지 않는다"]}
+ ]}
+]};
+const KIND = {pre:"사전 활동", post:"사후 활동"};
+
+/* ───────── 상태 ───────── */
+const S = {view:"home", kind:null, step:0, info:{grade:"",cls:"",num:""}, ans:{pre:{},post:{}}, done:{pre:null,post:null}, order:{}};
+const LS = "pyeon2-draft";
+function save(){ try{ localStorage.setItem(LS, JSON.stringify({info:S.info,ans:S.ans,done:S.done,kind:S.kind,step:S.step})) }catch(e){} }
+function load(){ try{ const d=JSON.parse(localStorage.getItem(LS)||"null"); if(d){ Object.assign(S.info,d.info||{}); S.ans.pre=(d.ans&&d.ans.pre)||{}; S.ans.post=(d.ans&&d.ans.post)||{}; S.done=d.done||S.done; S._kind=d.kind; S._step=d.step|0; } }catch(e){} }
+const $ = id => document.getElementById(id);
+function el(tag, props, kids){ const e=document.createElement(tag); if(props) for(const k in props){ if(k==="class") e.className=props[k]; else if(k==="html") e.innerHTML=props[k]; else if(k.startsWith("on")) e.addEventListener(k.slice(2),props[k]); else if(props[k]!==false&&props[k]!=null) e.setAttribute(k,props[k]===true?"":props[k]); } (kids||[]).forEach(c=>{ if(c!=null) e.append(c) }); return e; }
+const A = () => S.ans[S.kind];
+
+/* ───────── 문항 그리기 ───────── */
+let qn = 0;
+function qbox(b){ qn++; return el("section",{class:"q"},[ el("p",{class:"ql"},[ el("span",null,["Q"+qn]), b.q ]) ]); }
+function why(box, ok, text){ box.append(el("div",{class:"why"+(ok?"":" bad")},[ (ok?"맞았습니다. ":"다시 확인해요. ")+text ])); }
+const R = {
+ read(b){ return el("div",{class:"read",html:b.h}); },
+ mcq(b){ const box=qbox(b), wrap=el("div",{class:"opts"}); const cur=A()[b.id];
+  b.opts.forEach((o,i)=>{ const bt=el("button",{type:"button",class:"opt"},[o]);
+   if(cur!=null){ bt.disabled=true; if(i===b.a) bt.classList.add("ok"); else if(i===cur) bt.classList.add("no"); }
+   bt.addEventListener("click",()=>{ A()[b.id]=i; save(); draw(true); }); wrap.append(bt); });
+  box.append(wrap); if(cur!=null) why(box,cur===b.a,b.why); return box; },
+ ox(b){ const box=qbox(b), wrap=el("div",{class:"opts ox"}); const cur=A()[b.id];
+  [true,false].forEach(v=>{ const bt=el("button",{type:"button",class:"opt","aria-label":v?"맞다":"틀리다"},[v?"O":"X"]);
+   if(cur!=null){ bt.disabled=true; if(v===b.a) bt.classList.add("ok"); else if(v===cur) bt.classList.add("no"); }
+   bt.addEventListener("click",()=>{ A()[b.id]=v; save(); draw(true); }); wrap.append(bt); });
+  box.append(wrap); if(cur!=null) why(box,cur===b.a,b.why); return box; },
+ order(b){ const box=qbox(b), wrap=el("div",{class:"opts ord"}); const cur=A()[b.id];
+  if(!S.order[b.id]){ const idx=b.items.map((_,i)=>i); let sh; do{ sh=idx.slice().sort(()=>Math.random()-.5) }while(sh.every((v,i)=>v===i)); S.order[b.id]={show:sh,picked:[],tries:0}; }
+  const st=S.order[b.id]; const solved=cur!=null;
+  (solved?b.items.map((_,i)=>i):st.show).forEach(i=>{ const pos=solved?i:st.picked.indexOf(i);
+   const bt=el("button",{type:"button",class:"opt"+(pos>=0?" on":"")+(solved?" ok":"")},[ el("span",{class:"num"},[pos>=0?String(pos+1):""]), el("span",null,[b.items[i]]) ]);
+   if(solved) bt.disabled=true;
+   bt.addEventListener("click",()=>{ if(st.picked.includes(i)) return; st.picked.push(i);
+    if(st.picked.length===b.items.length){ st.tries++; if(st.picked.every((v,k)=>v===k)){ A()[b.id]={tries:st.tries}; save(); } else { st.wrong=true; st.picked=[]; } } else st.wrong=false; draw(true); });
+   wrap.append(bt); });
+  box.append(wrap);
+  if(solved) why(box,true,b.why);
+  else { if(st.wrong) box.append(el("div",{class:"why bad"},["순서가 맞지 않습니다. 위의 줄거리를 다시 보고 처음부터 눌러 보세요."]));
+   if(st.picked.length) box.append(el("button",{type:"button",class:"link",onclick:()=>{ st.picked=[]; draw(true); }},["처음부터 다시 누르기"])); }
+  return box; },
+ pick(b){ const box=qbox(b), wrap=el("div",{class:"opts chips"}); const cur=A()[b.id];
+  b.opts.forEach(o=>{ const on=b.multi?(cur||[]).includes(o):cur===o;
+   const bt=el("button",{type:"button",class:"opt"+(on?" on":""),"aria-pressed":on?"true":"false"},[o]);
+   bt.addEventListener("click",()=>{ if(b.multi){ const a=(A()[b.id]||[]).slice(); const k=a.indexOf(o); k>=0?a.splice(k,1):a.push(o); if(a.length) A()[b.id]=a; else delete A()[b.id]; } else A()[b.id]=o; save(); draw(true); });
+   wrap.append(bt); });
+  box.append(wrap); return box; },
+ line(b){ const box=qbox(b); const inp=el("input",{type:"text",id:"f_"+b.id,maxlength:b.max||80,placeholder:b.ph||"",autocomplete:"off"}); inp.value=A()[b.id]||"";
+  inp.addEventListener("input",()=>{ const v=inp.value; if(v.trim()) A()[b.id]=v; else delete A()[b.id]; save(); gate(); });
+  box.append(inp); return box; },
+ text(b){ const box=qbox(b); const ta=el("textarea",{id:"f_"+b.id,maxlength:400,placeholder:b.ph||""}); ta.value=A()[b.id]||"";
+  const cnt=el("div",{class:"cnt"}); const upd=()=>{ const n=ta.value.trim().length; cnt.textContent=n+"자 / 최소 "+b.min+"자"; };
+  ta.addEventListener("input",()=>{ const v=ta.value; if(v.trim()) A()[b.id]=v; else delete A()[b.id]; save(); upd(); gate(); }); upd();
+  box.append(ta,cnt); return box; },
+ stars(b){ const box=qbox(b), wrap=el("div",{class:"stars",role:"group","aria-label":"별점"}); const cur=A()[b.id]||0;
+  for(let i=1;i<=5;i++){ const bt=el("button",{type:"button",class:i<=cur?"on":"","aria-label":"별 "+i+"개"},["★"]); bt.addEventListener("click",()=>{ A()[b.id]=i; save(); draw(true); }); wrap.append(bt); }
+  box.append(wrap); return box; }
+};
+function answered(b){ const v=A()[b.id]; if(b.t==="read") return true; if(v==null) return false;
+ if(b.t==="line") return v.trim().length>=(b.min||1); if(b.t==="text") return v.trim().length>=b.min; if(b.t==="pick"&&b.multi) return v.length>0; return true; }
+function stepOK(){ return STEPS[S.kind][S.step].blocks.every(answered); }
+function score(kind){ let ok=0,all=0; STEPS[kind].forEach(s=>s.blocks.forEach(b=>{ if(b.t==="mcq"||b.t==="ox"){ all++; if(S.ans[kind][b.id]===b.a) ok++; } })); return {ok,all}; }
+
+/* ───────── 화면 ───────── */
+function gate(){ if(S.view!=="work") return; const ok=stepOK(); $("next").disabled=!ok; const h=$("hint"); if(h) h.textContent=ok?"":"이 장의 문항에 모두 답하면 다음으로 넘어갈 수 있습니다."; }
+function draw(keep){ const app=$("app"); const y=window.scrollY; app.textContent=""; qn=0;
+ $("nav").hidden=S.view!=="work"; $("prog").hidden=S.view!=="work";
+ if(S.view==="home") home(app); else if(S.view==="work") work(app); else if(S.view==="done") done(app); else if(S.view==="teacher") teacher(app);
+ if(keep) window.scrollTo(0,y); else window.scrollTo(0,0); }
+function infoOK(){ const i=S.info; return i.grade&&i.cls&&i.num; }
+function home(app){
+ $("title").textContent="〈불편한 편의점 2〉 관람 활동지";
+ const c=el("div",{class:"card"},[ el("h2",null,["어서 오세요"]), el("p",{class:"lead"},["학년, 반, 번호를 고르고 활동지를 선택하세요. 이름은 받지 않습니다. 작성하던 내용은 이 기기에 자동으로 남습니다."]) ]);
+ const f=el("div",{class:"form"});
+ const sel=(key,label,max)=>{ const s=el("select",{id:"i_"+key}); s.append(el("option",{value:""},["선택"])); for(let i=1;i<=max;i++) s.append(el("option",{value:i},[String(i)])); s.value=S.info[key]; s.addEventListener("change",()=>{ S.info[key]=s.value; save(); upd(); }); return el("label",null,[label,s]); };
+ f.append(sel("grade","학년",3),sel("cls","반",15),sel("num","번호",40)); c.append(f);
+ const ks=el("div",{class:"pickkind"}); const btns={};
+ ["pre","post"].forEach(k=>{ const d=S.done[k]; const b=el("button",{type:"button",class:"kind"+(d?" done":"")},[ el("b",null,[KIND[k]+(d?" · 제출 완료":"")]), el("span",null,[k==="pre"?"공연 보기 전에 · 읽기 자료와 확인 문제 · 약 45분":"공연을 본 뒤에 · 되짚기와 나의 생각 쓰기 · 약 45분"]) ]);
+  b.addEventListener("click",()=>{ if(!infoOK()){ msg.textContent="학년, 반, 번호를 먼저 골라 주세요. 번호가 틀리면 미제출로 처리됩니다."; return; } S.kind=k; if(d){ S.view="done"; } else { S.view="work"; S.step=(S._kind===k?Math.min(S._step,STEPS[k].length-1):0); } save(); draw(); }); btns[k]=b; ks.append(b); });
+ const msg=el("p",{class:"hint"}); c.append(ks,msg); app.append(c);
+ function upd(){ msg.textContent=""; }
+ app.append(el("p",{style:"text-align:center;margin-top:24px"},[ el("button",{type:"button",class:"link",onclick:()=>{ S.view="teacher"; draw(); }},["교사용 화면"]) ]));
+}
+function work(app){ const steps=STEPS[S.kind], st=steps[S.step];
+ $("title").textContent=KIND[S.kind]+" · "+st.title;
+ $("progL").textContent=S.info.grade+"학년 "+S.info.cls+"반 "+S.info.num+"번"; $("progR").textContent=(S.step+1)+" / "+steps.length; $("progI").style.width=((S.step+1)/steps.length*100)+"%";
+ const c=el("div",{class:"card"}); st.blocks.forEach(b=>c.append(R[b.t](b))); c.append(el("p",{class:"hint",id:"hint"})); app.append(c);
+ $("prev").textContent=S.step===0?"처음으로":"이전"; $("next").textContent=S.step===steps.length-1?"제출하기":"다음"; gate(); }
+$("prev").addEventListener("click",()=>{ if(S.step===0){ S.view="home"; } else S.step--; S._kind=S.kind; S._step=S.step; save(); draw(); });
+$("next").addEventListener("click",async()=>{ if(!stepOK()) return; const steps=STEPS[S.kind];
+ if(S.step<steps.length-1){ S.step++; S._kind=S.kind; S._step=S.step; save(); draw(); return; }
+ const bt=$("next"); bt.disabled=true; bt.textContent="제출하는 중…";
+ try{ await submit(); S.done[S.kind]=new Date().toISOString(); S.view="done"; save(); draw(); }
+ catch(e){ bt.disabled=false; bt.textContent="다시 제출하기"; $("hint").textContent="제출하지 못했습니다. 인터넷 연결을 확인하고 다시 눌러 주세요. 작성한 내용은 그대로 남아 있습니다."; } });
+function done(app){ const k=S.kind, sc=score(k), t=new Date(S.done[k]);
+ $("title").textContent=KIND[k]+" · 제출 완료";
+ const c=el("div",{class:"card"},[ el("h2",null,["제출되었습니다"]), el("p",{class:"lead"},[k==="pre"?"공연장에서 만나요. 오늘 읽은 인물들을 무대에서 찾아보세요.":"수고했습니다. 정한 작은 친절을 이번 주에 꼭 실천해 보세요."]) ]);
+ const r=el("div",{class:"receipt"},[ el("h3",null,["제출 확인증"]) ]);
+ [["활동",KIND[k]],["학생",S.info.grade+"학년 "+S.info.cls+"반 "+S.info.num+"번"],["제출 시각",t.toLocaleString("ko-KR")],["확인 문제",sc.ok+" / "+sc.all+" 정답"]].forEach(([a,b])=>r.append(el("div",null,[el("span",null,[a]),el("b",null,[b])])));
+ c.append(r, el("p",{class:"lead",style:"margin-top:12px"},["선생님이 확인을 요청하면 이 화면을 보여 주세요."]));
+ c.append(el("button",{type:"button",class:"btn",style:"width:100%;margin-top:14px",onclick:()=>{ S.view="home"; draw(); }},["처음 화면으로"])); app.append(c); }
+
+/* ───────── 저장소 ───────── */
+const DEMO = !CFG.url;
+function payload(){ const sc=score(S.kind); return { kind:S.kind, grade:+S.info.grade, class_no:+S.info.cls, student_no:+S.info.num, answers:S.ans[S.kind], score:sc.ok, score_max:sc.all }; }
+async function submit(){ const p=payload();
+ if(DEMO){ const a=JSON.parse(localStorage.getItem("pyeon2-demo")||"[]"); a.push(Object.assign({created_at:new Date().toISOString()},p)); localStorage.setItem("pyeon2-demo",JSON.stringify(a)); return; }
+ const r=await fetch(CFG.url+"/rest/v1/"+CFG.table,{method:"POST",headers:{apikey:CFG.key,Authorization:"Bearer "+CFG.key,"Content-Type":"application/json",Prefer:"return=minimal"},body:JSON.stringify(p)});
+ if(!r.ok) throw new Error("submit "+r.status); }
+async function fetchAll(pw){
+ if(DEMO) return JSON.parse(localStorage.getItem("pyeon2-demo")||"[]");
+ const r=await fetch(CFG.url+"/rest/v1/rpc/"+CFG.rpc,{method:"POST",headers:{apikey:CFG.key,Authorization:"Bearer "+CFG.key,"Content-Type":"application/json"},body:JSON.stringify({pw})});
+ if(!r.ok) throw new Error("auth"); return r.json(); }
+
+/* ───────── 교사용 ───────── */
+const T = {rows:null, pw:"", tab:"cls", kind:"pre", grade:"1", cls:"1", size:"30", at:null};
+try{ const t=JSON.parse(localStorage.getItem("pyeon2-teacher")||"null"); if(t) Object.assign(T,{grade:t.grade,cls:t.cls,size:t.size}); }catch(e){}
+function tsave(){ try{ localStorage.setItem("pyeon2-teacher",JSON.stringify({grade:T.grade,cls:T.cls,size:T.size})) }catch(e){} }
+function labels(kind){ const m=[]; STEPS[kind].forEach(s=>s.blocks.forEach(b=>{ if(b.id) m.push(b) })); return m; }
+function show(b,v){ if(v==null) return ""; if(b.t==="mcq") return b.opts[v]+(v===b.a?" (정답)":" (오답)"); if(b.t==="ox") return (v?"O":"X")+(v===b.a?" (정답)":" (오답)"); if(b.t==="order") return "완료("+v.tries+"회 시도)"; if(Array.isArray(v)) return v.join(", "); if(b.t==="stars") return v+"점"; return String(v); }
+function latest(rows){ const m=new Map(); rows.slice().sort((a,b)=>a.created_at<b.created_at?-1:1).forEach(r=>m.set(r.kind+"|"+r.grade+"|"+r.class_no+"|"+r.student_no,r)); return [...m.values()]; }
+const hm = d => new Date(d).toLocaleString("ko-KR",{month:"numeric",day:"numeric",hour:"2-digit",minute:"2-digit"});
+async function reload(){ T.rows=await fetchAll(T.pw); T.at=new Date(); }
+function teacher(app){
+ $("title").textContent="교사용 화면";
+ const c=el("div",{class:"card"}); app.append(c);
+ if(!T.rows){ c.append(el("h2",null,["교사용 화면"]));
+  const pw=el("input",{type:"password",id:"t_pw",placeholder:"교사용 비밀번호",autocomplete:"off"}); const m=el("p",{class:"hint"});
+  const go=el("button",{type:"button",class:"btn",style:"width:100%;margin-top:10px"},["확인"]);
+  const run=async()=>{ go.disabled=true; T.pw=pw.value; try{ await reload(); draw(); }catch(e){ T.rows=null; m.textContent="비밀번호가 맞지 않거나 연결할 수 없습니다."; go.disabled=false; } };
+  go.addEventListener("click",run); pw.addEventListener("keydown",e=>{ if(e.key==="Enter") run(); });
+  c.append(el("p",{class:"lead"},[DEMO?"미리보기 모드에서는 비밀번호 없이 이 기기에서 제출한 내용만 보입니다.":"담임 선생님용 제출 확인 화면입니다. 비밀번호를 입력하세요."]),pw,go,m);
+  c.append(el("button",{type:"button",class:"link",onclick:()=>{ S.view="home"; draw(); }},["학생 화면으로"])); return; }
+ const tabs=el("div",{class:"row"}); [["cls","우리 반 제출 현황"],["all","응답 내용 보기"]].forEach(([k,t])=>{ tabs.append(el("button",{type:"button",class:"opt"+(T.tab===k?" on":""),style:"text-align:center",onclick:()=>{ T.tab=k; draw(); }},[t])); }); c.append(tabs);
+ const mk=(key,opts)=>{ const s=el("select",{"aria-label":key}); opts.forEach(([v,t])=>s.append(el("option",{value:v},[t]))); s.value=T[key]; s.addEventListener("change",()=>{ T[key]=s.value; tsave(); draw(true); }); return s; };
+ const gradeSel=()=>mk("grade",[["1","1학년"],["2","2학년"],["3","3학년"]]);
+ const clsSel=()=>mk("cls",Array.from({length:15},(_,i)=>[String(i+1),(i+1)+"반"]));
+ const mine=latest(T.rows).filter(r=>String(r.grade)===T.grade&&String(r.class_no)===T.cls);
+ if(T.tab==="cls"){
+  const size=el("input",{type:"number",min:1,max:40,"aria-label":"학급 인원"}); size.value=T.size; size.addEventListener("change",()=>{ T.size=String(Math.max(1,Math.min(40,+size.value||30))); tsave(); draw(true); });
+  c.append(el("div",{class:"row"},[ gradeSel(), clsSel(), el("label",{style:"font-size:13px;color:var(--sub);font-weight:700"},["학급 인원",size]) ]));
+  const n=+T.size||30, by={pre:new Map(),post:new Map()}; mine.forEach(r=>by[r.kind].set(r.student_no,r));
+  const st=el("div",{class:"stat"}); ["pre","post"].forEach(k=>{ let cnt=0; for(let i=1;i<=n;i++) if(by[k].has(i)) cnt++; st.append(el("div",null,[el("b",null,[cnt+" / "+n]),KIND[k]+" 제출"])); }); c.append(st);
+  ["pre","post"].forEach(k=>{ const miss=[]; for(let i=1;i<=n;i++) if(!by[k].has(i)) miss.push(i);
+   const extra=[...by[k].keys()].filter(i=>i>n).sort((a,b)=>a-b);
+   c.append(el("p",{class:"note"},[ el("b",null,[KIND[k]+" 미제출 번호: "]), miss.length?miss.join(", "):"없음", extra.length?" (학급 인원을 넘는 번호로 제출됨: "+extra.join(", ")+")":"" ])); });
+  const tb=el("table",{class:"tbl"}); tb.append(el("tr",null,["번호","사전 활동","사후 활동"].map(h=>el("th",null,[h]))));
+  for(let i=1;i<=n;i++){ const cell=k=>{ const r=by[k].get(i); const td=el("td"); if(r){ td.append(el("b",{style:"color:var(--mint)"},["제출 "]), hm(r.created_at)+" · "+(r.score??"-")+"/"+(r.score_max??"-")); } else td.append(el("span",{style:"color:var(--warn);font-weight:700"},["미제출"])); return td; };
+   tb.append(el("tr",null,[ el("td",null,[el("b",null,[String(i)])]), cell("pre"), cell("post") ])); }
+  c.append(el("div",{class:"scroll"},[tb]));
+ } else {
+  c.append(el("div",{class:"row"},[ mk("kind",[["pre","사전"],["post","사후"]]), gradeSel(), clsSel() ]));
+  const rows=mine.filter(r=>r.kind===T.kind).sort((a,b)=>a.student_no-b.student_no);
+  const L=labels(T.kind); const tb=el("table",{class:"tbl"}); tb.append(el("tr",null,["번호","제출 시각","점수","응답"].map(h=>el("th",null,[h]))));
+  rows.forEach(r=>{ const cell=el("td"); const d=el("details"); d.append(el("summary",null,["보기"])); L.forEach(b=>{ const v=(r.answers||{})[b.id]; if(v==null) return; d.append(el("p",{class:"ans"},[ el("b",null,[b.q+" "]), show(b,v) ])); }); cell.append(d);
+   tb.append(el("tr",null,[ el("td",null,[el("b",null,[String(r.student_no)])]), el("td",null,[hm(r.created_at)]), el("td",null,[(r.score??"-")+"/"+(r.score_max??"-")]), cell ])); });
+  c.append(el("div",{class:"scroll"},[tb]));
+  if(!rows.length) c.append(el("p",{class:"lead"},["아직 제출한 학생이 없습니다."]));
+  c.append(el("button",{type:"button",class:"btn",style:"width:100%;margin-top:14px",onclick:()=>csv(rows,L)},["이 반의 응답을 엑셀용 파일(CSV)로 내려받기"]));
+ }
+ const m=el("p",{class:"lead",style:"margin-top:14px;font-size:13px"},["불러온 시각: "+(T.at?T.at.toLocaleTimeString("ko-KR"):"-")+" · 같은 번호로 여러 번 제출하면 마지막 제출만 표시됩니다."]);
+ const rf=el("button",{type:"button",class:"btn ghost",style:"width:100%;margin-top:8px"},["새로 고침"]);
+ rf.addEventListener("click",async()=>{ rf.disabled=true; try{ await reload(); draw(true); }catch(e){ m.textContent="새로 불러오지 못했습니다. 연결을 확인해 주세요."; rf.disabled=false; } });
+ c.append(m,rf, el("button",{type:"button",class:"link",onclick:()=>{ T.rows=null; T.pw=""; S.view="home"; draw(); }},["나가기 (학생 화면으로)"])); }
+function csv(rows,L){ const q=v=>{ let s=String(v??""); if(/^[=+\-@]/.test(s)) s="'"+s; return '"'+s.replace(/"/g,'""')+'"'; };
+ const head=["활동","학년","반","번호","제출 시각","점수","만점"].concat(L.map(b=>b.q));
+ const body=rows.map(r=>[KIND[r.kind],r.grade,r.class_no,r.student_no,new Date(r.created_at).toLocaleString("ko-KR"),r.score,r.score_max].concat(L.map(b=>show(b,(r.answers||{})[b.id]))));
+ const text="\uFEFF"+[head].concat(body).map(a=>a.map(q).join(",")).join("\r\n");
+ const a=el("a",{href:URL.createObjectURL(new Blob([text],{type:"text/csv"})),download:"불편한편의점2_"+KIND[T.kind]+"_"+T.grade+"학년_"+T.cls+"반.csv"}); document.body.append(a); a.click(); a.remove(); }
+
+/* ───────── 시작 ───────── */
+load(); $("demo").hidden=!DEMO; if(location.hash==="#teacher") S.view="teacher"; draw();
+</script>
+</body>
+</html>
