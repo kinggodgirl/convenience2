@@ -449,24 +449,47 @@ function analyze(rows){ const groups=new Map(), devs=new Map(), canon=[];
  return {canon,groups,devs}; }
 function latest(rows){ return analyze(rows).canon; }
 const hm = d => new Date(d).toLocaleString("ko-KR",{month:"numeric",day:"numeric",hour:"2-digit",minute:"2-digit"});
+async function whoami(pw){ if(DEMO) return "admin"; const r=await fetch(CFG.url+"/rest/v1/rpc/pyeon2_whoami",{method:"POST",headers:HDR(),body:JSON.stringify({pw})}); if(!r.ok) throw new Error("auth"); return r.json(); }
 async function reload(){ T.rows=await fetchAll(T.pw); T.at=new Date(); }
+const cname = k => { const [g,c,n]=k.split("-"); return g+"학년 "+c+"반 "+n+"번"; };
+function schoolView(c){ const A=analyze(T.rows), canon=A.canon;
+ const need=canon.filter(r=>r._others).sort((a,b)=>a.grade-b.grade||a.class_no-b.class_no||a.student_no-b.student_no||(a.kind<b.kind?1:-1));
+ c.append(el("h3",null,["확인이 필요한 학생 ("+need.length+"건)"]));
+ if(!need.length) c.append(el("p",{class:"lead"},["한 번호에 서로 다른 기기의 제출이 있는 경우가 없습니다."]));
+ else { const tb=el("table",{class:"tbl"}); tb.append(el("tr",null,["학생","활동","인정 중인 제출","다른 기기의 제출",""].map(h=>el("th",null,[h]))));
+  need.forEach(r=>{ const me=r.grade+"-"+r.class_no+"-"+r.student_no; const others=(A.groups.get(skey(r))||[]).filter(x=>!x.hidden&&x.dev!==r.dev);
+   const hint=dev=>{ const o=[...(A.devs.get(dev)||[])].filter(k=>k!==me); return o.length?" · 이 기기는 "+o.map(cname).join(", ")+"으로도 제출함":""; };
+   const td=el("td"); others.forEach(x=>td.append(el("div",null,[hm(x.created_at)+hint(x.dev)])));
+   const go=el("button",{type:"button",class:"link"},["답안 보기"]); go.addEventListener("click",()=>{ T.grade=String(r.grade); T.cls=String(r.class_no); T.kind=r.kind; T.tab="all"; tsave(); draw(); });
+   tb.append(el("tr",null,[ el("td",null,[el("b",null,[cname(me)])]), el("td",null,[r.kind==="pre"?"사전":"사후"]), el("td",null,[hm(r.created_at)+hint(r.dev)]), td, el("td",null,[go]) ])); });
+  c.append(el("div",{class:"scroll"},[tb]), el("p",{class:"lead",style:"font-size:13px"},["처음 제출한 기기의 답안을 인정하고 있습니다. '답안 보기'에서 두 답안을 비교하고, 잘못된 쪽에 '이 제출 제외'를 누르면 됩니다. '이 기기는 ○번으로도 제출함'은 그 제출을 보낸 기기가 다른 번호로도 냈다는 뜻이라, 누가 보냈는지 짐작하는 단서가 됩니다."])); }
+ c.append(el("h3",null,["학급별 제출 현황"]));
+ const cls=new Map(); canon.forEach(r=>{ const k=r.grade*100+r.class_no; if(!cls.has(k)) cls.set(k,{g:r.grade,c:r.class_no,pre:0,post:0,chk:0}); const o=cls.get(k); o[r.kind]++; if(r._others) o.chk++; });
+ const tb2=el("table",{class:"tbl"}); tb2.append(el("tr",null,["학급","사전 제출","사후 제출","확인 필요"].map(h=>el("th",null,[h]))));
+ [...cls.keys()].sort((a,b)=>a-b).forEach(k=>{ const o=cls.get(k); tb2.append(el("tr",null,[ el("td",null,[el("b",null,[o.g+"학년 "+o.c+"반"])]), el("td",null,[o.pre+"명"]), el("td",null,[o.post+"명"]), el("td",null,[o.chk?el("b",{style:"color:var(--warn)"},[o.chk+"건"]):"없음"]) ])); });
+ c.append(el("div",{class:"scroll"},[tb2])); if(!cls.size) c.append(el("p",{class:"lead"},["아직 제출한 학생이 없습니다."]));
+ const tot={pre:canon.filter(r=>r.kind==="pre").length,post:canon.filter(r=>r.kind==="post").length};
+ c.append(el("p",{class:"lead"},["전교 합계: 사전 "+tot.pre+"명, 사후 "+tot.post+"명 제출 (제출이 한 건도 없는 반은 표에 나오지 않습니다)"]));
+ const sh=[...A.devs.entries()].filter(([d,set])=>set.size>1);
+ c.append(el("h3",null,["한 기기에서 여러 번호로 제출한 경우 ("+sh.length+"건)"]));
+ if(!sh.length) c.append(el("p",{class:"lead"},["없습니다."])); else { const ul=el("ul"); sh.forEach(([d,set])=>ul.append(el("li",null,[[...set].sort().map(cname).join(", ")]))); c.append(ul, el("p",{class:"lead",style:"font-size:13px"},["휴대폰을 빌려 쓴 경우일 수도 있으니 참고로만 보세요."])); } }
 function teacher(app){
  $("title").textContent="교사용 화면";
  const c=el("div",{class:"card"}); app.append(c);
  if(!T.rows){ c.append(el("h2",null,["교사용 화면"]));
   const pw=el("input",{type:"password",id:"t_pw",placeholder:"교사용 비밀번호",autocomplete:"off"}); const m=el("p",{class:"hint"});
   const go=el("button",{type:"button",class:"btn",style:"width:100%;margin-top:10px"},["확인"]);
-  const run=async()=>{ go.disabled=true; T.pw=pw.value; try{ await reload(); draw(); }catch(e){ T.rows=null; m.textContent="비밀번호가 맞지 않거나 연결할 수 없습니다."; go.disabled=false; } };
+  const run=async()=>{ go.disabled=true; T.pw=pw.value; try{ T.role=await whoami(T.pw); await reload(); draw(); }catch(e){ T.rows=null; m.textContent="비밀번호가 맞지 않거나 연결할 수 없습니다."; go.disabled=false; } };
   go.addEventListener("click",run); pw.addEventListener("keydown",e=>{ if(e.key==="Enter") run(); });
   c.append(el("p",{class:"lead"},[DEMO?"미리보기 모드에서는 비밀번호 없이 이 기기에서 제출한 내용만 보입니다.":"담임 선생님용 제출 확인 화면입니다. 비밀번호를 입력하세요."]),pw,go,m);
   c.append(el("button",{type:"button",class:"link",onclick:()=>{ S.view="home"; draw(); }},["학생 화면으로"])); return; }
  if(T.tab==="print"){ c.remove(); printView(app); return; }
- const tabs=el("div",{class:"row"}); [["cls","우리 반 제출 현황"],["all","응답 내용 보기"],["print","결과지 인쇄"]].forEach(([k,t])=>{ tabs.append(el("button",{type:"button",class:"opt"+(T.tab===k?" on":""),style:"text-align:center",onclick:()=>{ T.tab=k; draw(); }},[t])); }); c.append(tabs);
+ const tabs=el("div",{class:"row"}); [["cls","우리 반 제출 현황"],["all","응답 내용 보기"],["print","결과지 인쇄"]].concat(T.role==="admin"?[["chk","전교생 현황"]]:[]).forEach(([k,t])=>{ tabs.append(el("button",{type:"button",class:"opt"+(T.tab===k?" on":""),style:"text-align:center",onclick:()=>{ T.tab=k; draw(); }},[t])); }); c.append(tabs);
  const mk=(key,opts)=>{ const s=el("select",{"aria-label":key}); opts.forEach(([v,t])=>s.append(el("option",{value:v},[t]))); s.value=T[key]; s.addEventListener("change",()=>{ T[key]=s.value; tsave(); draw(true); }); return s; };
  const gradeSel=()=>mk("grade",[["1","1학년"],["2","2학년"],["3","3학년"]]);
  const clsSel=()=>mk("cls",Array.from({length:15},(_,i)=>[String(i+1),(i+1)+"반"]));
  const mine=latest(T.rows).filter(r=>String(r.grade)===T.grade&&String(r.class_no)===T.cls);
- if(T.tab==="cls"){
+ if(T.tab==="chk"&&T.role==="admin"){ schoolView(c); } else if(T.tab==="cls"){
   const size=el("input",{type:"number",min:1,max:40,"aria-label":"학급 인원"}); size.value=T.size; size.addEventListener("change",()=>{ T.size=String(Math.max(1,Math.min(40,+size.value||30))); tsave(); draw(true); });
   c.append(el("div",{class:"row"},[ gradeSel(), clsSel(), el("label",{style:"font-size:13px;color:var(--sub);font-weight:700"},["학급 인원",size]) ]));
   const n=+T.size||30, by={pre:new Map(),post:new Map()}; mine.forEach(r=>by[r.kind].set(r.student_no,r));
@@ -475,7 +498,7 @@ function teacher(app){
    const extra=[...by[k].keys()].filter(i=>i>n).sort((a,b)=>a-b);
    c.append(el("p",{class:"note"},[ el("b",null,[KIND[k]+" 미제출 번호: "]), miss.length?miss.join(", "):"없음", extra.length?" (학급 인원을 넘는 번호로 제출됨: "+extra.join(", ")+")":"" ])); });
   const chk=mine.filter(r=>r._others).sort((a,b)=>a.student_no-b.student_no).map(r=>r.student_no+"번("+(r.kind==="pre"?"사전":"사후")+")");
-  if(chk.length) c.append(el("p",{class:"note",style:"background:var(--warn-bg);border-color:var(--warn)"},[ el("b",null,["확인 필요: "]), chk.join(", ")+" · 한 번호에 서로 다른 기기의 제출이 있습니다. 처음 제출한 기기의 답안을 인정하고 있으며, '응답 내용 보기'에서 모두 확인하고 바꿀 수 있습니다." ]));
+  if(chk.length) c.append(el("p",{class:"note",style:"background:var(--warn-bg);border-color:var(--warn)"},[ el("b",null,["확인 필요: "]), chk.join(", ")+" · 한 번호에 서로 다른 기기의 제출이 있습니다. 처음 제출한 기기의 답안을 인정하고 있으며, '응답 내용 보기'에서 두 답안을 모두 볼 수 있습니다."+(T.role==="admin"?"":" 인정할 답안을 바꾸는 것은 관리자 비밀번호로 들어온 선생님만 할 수 있습니다.") ]));
   const tb=el("table",{class:"tbl"}); tb.append(el("tr",null,["번호","사전 활동","사후 활동"].map(h=>el("th",null,[h]))));
   for(let i=1;i<=n;i++){ const cell=k=>{ const r=by[k].get(i); const td=el("td"); if(r){ td.append(el("b",{style:"color:var(--mint)"},["제출 "]), hm(r.created_at)+" · "+(r.score??"-")+"/"+(r.score_max??"-")); if(r._others) td.append(el("div",{style:"color:var(--warn);font-weight:700;font-size:13px"},["확인 필요: 다른 기기 제출 "+r._others+"건"])); else if(r._shared) td.append(el("div",{style:"color:var(--sub);font-size:13px"},["같은 기기로 여러 번호 제출"])); } else td.append(el("span",{style:"color:var(--warn);font-weight:700"},["미제출"])); return td; };
    tb.append(el("tr",null,[ el("td",null,[el("b",null,[String(i)])]), cell("pre"), cell("post") ])); }
@@ -486,7 +509,7 @@ function teacher(app){
   const L=labels(T.kind); const tb=el("table",{class:"tbl"}); tb.append(el("tr",null,["번호","제출 시각","점수","응답"].map(h=>el("th",null,[h]))));
   const G=analyze(T.rows).groups;
   const line=(r,label,canon)=>{ const cell=el("td"); const d=el("details"); d.append(el("summary",null,["보기"])); L.forEach(b=>{ const v=(r.answers||{})[b.id]; if(v==null) return; d.append(el("p",{class:"ans"},[ el("b",null,[b.q+" "]), show(b,v) ])); }); cell.append(d);
-   if(!canon||label){ const bt=el("button",{type:"button",class:"link"},[r.hidden?"되살리기":"이 제출 제외"]); bt.addEventListener("click",async()=>{ bt.disabled=true; try{ await setHidden(r,!r.hidden); await reload(); draw(true); }catch(e){ bt.textContent="처리하지 못했습니다"; } }); cell.append(bt); }
+   if(T.role==="admin"&&(!canon||label)){ const bt=el("button",{type:"button",class:"link"},[r.hidden?"되살리기":"이 제출 제외"]); bt.addEventListener("click",async()=>{ bt.disabled=true; try{ await setHidden(r,!r.hidden); await reload(); draw(true); }catch(e){ bt.textContent="처리하지 못했습니다"; } }); cell.append(bt); }
    const tr=el("tr",canon?null:{style:"background:"+(r.hidden?"#F3F1EC":"var(--warn-bg)")},[ el("td",null,[el("b",null,[String(r.student_no)]), label?el("div",{style:"font-size:12px;color:var(--warn);font-weight:700"},[label]):null]), el("td",null,[hm(r.created_at)]), el("td",null,[(r.score??"-")+"/"+(r.score_max??"-")]), cell ]); tb.append(tr); };
   rows.forEach(r=>{ const all=G.get(skey(r))||[]; const rest=all.filter(x=>x.id!==r.id&&(x.hidden||x.dev!==r.dev));
    line(r, rest.some(x=>!x.hidden)?"인정 중":"", true);
@@ -499,7 +522,7 @@ function teacher(app){
  const m=el("p",{class:"lead",style:"margin-top:14px;font-size:13px"},["불러온 시각: "+(T.at?T.at.toLocaleTimeString("ko-KR"):"-")+" · 같은 기기에서 다시 제출하면 마지막 제출이 인정되고, 다른 기기에서 같은 번호로 낸 제출은 '확인 필요'로 표시됩니다."]);
  const rf=el("button",{type:"button",class:"btn ghost",style:"width:100%;margin-top:8px"},["새로 고침"]);
  rf.addEventListener("click",async()=>{ rf.disabled=true; try{ await reload(); draw(true); }catch(e){ m.textContent="새로 불러오지 못했습니다. 연결을 확인해 주세요."; rf.disabled=false; } });
- c.append(m,rf, el("button",{type:"button",class:"link",onclick:()=>{ T.rows=null; T.pw=""; S.view="home"; draw(); }},["나가기 (학생 화면으로)"])); }
+ c.append(m,rf, el("button",{type:"button",class:"link",onclick:()=>{ T.rows=null; T.pw=""; T.role=null; T.tab="cls"; S.view="home"; draw(); }},["나가기 (학생 화면으로)"])); }
 function ansText(b,v){ if(b.t==="mcq") return b.opts[v]+(v===b.a?"  [정답]":"  [오답 · 정답: "+b.opts[b.a]+"]"); if(b.t==="ox") return (v?"O":"X")+(v===b.a?"  [정답]":"  [오답 · 정답: "+(b.a?"O":"X")+"]"); if(b.t==="order") return "완료 ("+v.tries+"회 시도)"; if(Array.isArray(v)) return v.join(", "); if(b.t==="stars") return "★".repeat(v)+"☆".repeat(5-v); return String(v); }
 function sheet(kind,r,who){ const s=el("section",{class:"sheet"});
  s.append(el("div",{class:"sh"},[ el("b",null,["뮤직드라마 〈불편한 편의점 2〉 관람 "+KIND[kind]+" 결과"]), el("span",null,[who.g+"학년 "+who.c+"반 "+who.n+"번   이름 ______________"]) ]));
@@ -511,12 +534,12 @@ function sheet(kind,r,who){ const s=el("section",{class:"sheet"});
    if(v==null) it.append(el("div",{class:"ia"},["(응답 없음)"])); else if(b.t==="line"||b.t==="text") it.append(el("div",{class:"box"},[String(v)])); else it.append(el("div",{class:"ia"},[ansText(b,v)]));
    sec.append(it); }); cols.append(sec); });
  s.append(cols); return s; }
-function printView(app){ const sc=T.pscope||"cls";
+function printView(app){ const sc=T.role==="admin"?(T.pscope||"cls"):"cls";
  const rows=latest(T.rows).filter(r=>sc==="all"||(String(r.grade)===T.grade&&(sc==="grade"||String(r.class_no)===T.cls)));
  const who=new Map(); rows.forEach(r=>{ const k=r.grade*10000+r.class_no*100+r.student_no; if(!who.has(k)) who.set(k,{g:r.grade,c:r.class_no,n:r.student_no,pre:null,post:null}); who.get(k)[r.kind]=r; });
  const list=[...who.keys()].sort((a,b)=>a-b).map(k=>who.get(k));
  const mk=(key,opts)=>{ const s=el("select",{"aria-label":key}); opts.forEach(([v,t])=>s.append(el("option",{value:v},[t]))); s.value=T[key]||opts[0][0]; s.addEventListener("change",()=>{ T[key]=s.value; tsave(); draw(); }); return s; };
- const sel=[ mk("pscope",[["cls","한 반"],["grade","한 학년 전체"],["all","전교생"]]) ];
+ const sel=T.role==="admin"?[ mk("pscope",[["cls","한 반"],["grade","한 학년 전체"],["all","전교생"]]) ]:[];
  if(sc!=="all") sel.push(mk("grade",[["1","1학년"],["2","2학년"],["3","3학년"]]));
  if(sc==="cls") sel.push(mk("cls",Array.from({length:15},(_,i)=>[String(i+1),(i+1)+"반"])));
  const bar=el("div",{class:"card noprint"},[ el("h2",null,["학생별 결과지 인쇄"]),
