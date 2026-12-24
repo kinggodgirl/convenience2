@@ -90,6 +90,20 @@ textarea:focus,input:focus,select:focus,.opt:focus-visible,.btn:focus-visible{ou
 .ans{font-size:13px;color:var(--sub);margin:2px 0}.ans b{color:var(--ink)}
 .row{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}.row>*{flex:1;min-width:90px}
 .stat{display:flex;gap:8px;flex-wrap:wrap}.stat div{flex:1;min-width:90px;background:#F5F0E4;border-radius:10px;padding:10px;text-align:center}.stat b{display:block;font-size:22px}
+/* 학생별 결과지 */
+.sheet{background:#fff;color:#000;width:210mm;height:297mm;overflow:hidden;padding:11mm 12mm;margin:16px auto;box-shadow:0 0 0 1px var(--line);font-size:9.2pt;line-height:1.42;word-break:keep-all}
+.sheet .sh{display:flex;justify-content:space-between;align-items:flex-end;gap:8mm;border-bottom:1.6pt solid #000;padding-bottom:2mm}
+.sheet .sh b{font-size:13.5pt;line-height:1.25}.sheet .sh span{font-size:10.5pt;white-space:nowrap}
+.sheet .sm{display:flex;justify-content:space-between;font-size:8.6pt;color:#333;margin:1.5mm 0 3mm}
+.sheet .cols{column-count:2;column-gap:7mm;column-rule:.4pt solid #bbb}
+.sheet h4{margin:0 0 1.2mm;font-size:9.6pt;background:#eee;padding:.6mm 2mm;break-after:avoid;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.sheet .sec{margin-bottom:2.6mm}
+.sheet .it{break-inside:avoid;margin:0 0 1.5mm}
+.sheet .it .iq{font-weight:700}.sheet .it .ia{padding-left:2.5mm}
+.sheet .it .box{border:.5pt solid #777;border-radius:1mm;padding:1mm 1.8mm;margin-top:.6mm;white-space:pre-wrap;word-break:break-all}
+.sheet .none{display:grid;place-items:center;height:200mm;font-size:16pt;color:#777}
+.pbar{position:sticky;top:0;background:var(--paper);border-bottom:1px solid var(--line);padding:10px 16px;z-index:6}
+@media print{@page{size:A4;margin:0}html,body{background:#fff!important}.sign,.nav,.demo,.noprint{display:none!important}.wrap{max-width:none;padding:0;margin:0}.sheet{margin:0;box-shadow:none;break-after:page;page-break-after:always}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
@@ -432,7 +446,8 @@ function teacher(app){
   go.addEventListener("click",run); pw.addEventListener("keydown",e=>{ if(e.key==="Enter") run(); });
   c.append(el("p",{class:"lead"},[DEMO?"미리보기 모드에서는 비밀번호 없이 이 기기에서 제출한 내용만 보입니다.":"담임 선생님용 제출 확인 화면입니다. 비밀번호를 입력하세요."]),pw,go,m);
   c.append(el("button",{type:"button",class:"link",onclick:()=>{ S.view="home"; draw(); }},["학생 화면으로"])); return; }
- const tabs=el("div",{class:"row"}); [["cls","우리 반 제출 현황"],["all","응답 내용 보기"]].forEach(([k,t])=>{ tabs.append(el("button",{type:"button",class:"opt"+(T.tab===k?" on":""),style:"text-align:center",onclick:()=>{ T.tab=k; draw(); }},[t])); }); c.append(tabs);
+ if(T.tab==="print"){ c.remove(); printView(app); return; }
+ const tabs=el("div",{class:"row"}); [["cls","우리 반 제출 현황"],["all","응답 내용 보기"],["print","결과지 인쇄"]].forEach(([k,t])=>{ tabs.append(el("button",{type:"button",class:"opt"+(T.tab===k?" on":""),style:"text-align:center",onclick:()=>{ T.tab=k; draw(); }},[t])); }); c.append(tabs);
  const mk=(key,opts)=>{ const s=el("select",{"aria-label":key}); opts.forEach(([v,t])=>s.append(el("option",{value:v},[t]))); s.value=T[key]; s.addEventListener("change",()=>{ T[key]=s.value; tsave(); draw(true); }); return s; };
  const gradeSel=()=>mk("grade",[["1","1학년"],["2","2학년"],["3","3학년"]]);
  const clsSel=()=>mk("cls",Array.from({length:15},(_,i)=>[String(i+1),(i+1)+"반"]));
@@ -463,6 +478,33 @@ function teacher(app){
  const rf=el("button",{type:"button",class:"btn ghost",style:"width:100%;margin-top:8px"},["새로 고침"]);
  rf.addEventListener("click",async()=>{ rf.disabled=true; try{ await reload(); draw(true); }catch(e){ m.textContent="새로 불러오지 못했습니다. 연결을 확인해 주세요."; rf.disabled=false; } });
  c.append(m,rf, el("button",{type:"button",class:"link",onclick:()=>{ T.rows=null; T.pw=""; S.view="home"; draw(); }},["나가기 (학생 화면으로)"])); }
+function ansText(b,v){ if(b.t==="mcq") return b.opts[v]+(v===b.a?"  [정답]":"  [오답 · 정답: "+b.opts[b.a]+"]"); if(b.t==="ox") return (v?"O":"X")+(v===b.a?"  [정답]":"  [오답 · 정답: "+(b.a?"O":"X")+"]"); if(b.t==="order") return "완료 ("+v.tries+"회 시도)"; if(Array.isArray(v)) return v.join(", "); if(b.t==="stars") return "★".repeat(v)+"☆".repeat(5-v); return String(v); }
+function sheet(kind,r,who){ const s=el("section",{class:"sheet"});
+ s.append(el("div",{class:"sh"},[ el("b",null,["뮤직드라마 〈불편한 편의점 2〉 관람 "+KIND[kind]+" 결과"]), el("span",null,[who.g+"학년 "+who.c+"반 "+who.n+"번   이름 ______________"]) ]));
+ if(!r){ s.append(el("div",{class:"none"},[KIND[kind]+" 미제출"])); return s; }
+ s.append(el("div",{class:"sm"},[ el("span",null,["제출 시각: "+new Date(r.created_at).toLocaleString("ko-KR")]), el("span",null,["확인 문제: "+(r.score??"-")+" / "+(r.score_max??"-")+" 정답"]) ]));
+ const cols=el("div",{class:"cols"}); let n=0;
+ STEPS[kind].forEach(st=>{ const items=st.blocks.filter(b=>b.id); if(!items.length) return; const sec=el("div",{class:"sec"},[ el("h4",null,[st.title]) ]);
+  items.forEach(b=>{ n++; const v=(r.answers||{})[b.id]; const it=el("div",{class:"it"},[ el("div",{class:"iq"},[n+". "+b.q]) ]);
+   if(v==null) it.append(el("div",{class:"ia"},["(응답 없음)"])); else if(b.t==="line"||b.t==="text") it.append(el("div",{class:"box"},[String(v)])); else it.append(el("div",{class:"ia"},[ansText(b,v)]));
+   sec.append(it); }); cols.append(sec); });
+ s.append(cols); return s; }
+function printView(app){ const sc=T.pscope||"cls";
+ const rows=latest(T.rows).filter(r=>sc==="all"||(String(r.grade)===T.grade&&(sc==="grade"||String(r.class_no)===T.cls)));
+ const who=new Map(); rows.forEach(r=>{ const k=r.grade*10000+r.class_no*100+r.student_no; if(!who.has(k)) who.set(k,{g:r.grade,c:r.class_no,n:r.student_no,pre:null,post:null}); who.get(k)[r.kind]=r; });
+ const list=[...who.keys()].sort((a,b)=>a-b).map(k=>who.get(k));
+ const mk=(key,opts)=>{ const s=el("select",{"aria-label":key}); opts.forEach(([v,t])=>s.append(el("option",{value:v},[t]))); s.value=T[key]||opts[0][0]; s.addEventListener("change",()=>{ T[key]=s.value; tsave(); draw(); }); return s; };
+ const sel=[ mk("pscope",[["cls","한 반"],["grade","한 학년 전체"],["all","전교생"]]) ];
+ if(sc!=="all") sel.push(mk("grade",[["1","1학년"],["2","2학년"],["3","3학년"]]));
+ if(sc==="cls") sel.push(mk("cls",Array.from({length:15},(_,i)=>[String(i+1),(i+1)+"반"])));
+ const bar=el("div",{class:"card noprint"},[ el("h2",null,["학생별 결과지 인쇄"]),
+  el("p",{class:"lead"},["학생 한 명당 A4 한 장입니다. 앞면은 사전 활동, 뒷면은 사후 활동입니다."]),
+  el("div",{class:"row"},sel),
+  el("div",{class:"stat"},[ el("div",null,[el("b",null,[list.length+"명"]),"제출한 학생"]), el("div",null,[el("b",null,[list.length+"장"]),"A4 용지 (양면 "+list.length*2+"쪽)"]) ]),
+  el("p",{class:"note"},["인쇄 창에서 용지 A4, 양면 인쇄(긴 쪽 넘김), 배율 100%로 맞춰 주세요. 학년·반·번호 순서로 나옵니다. 인원이 많으면 인쇄 창이 뜨기까지 시간이 걸릴 수 있으니 컴퓨터에서 인쇄하는 것을 권합니다."]),
+  el("div",{class:"row"},[ el("button",{type:"button",class:"btn",onclick:()=>window.print(),disabled:!list.length},["인쇄하기"]), el("button",{type:"button",class:"btn ghost",onclick:()=>{ T.tab="cls"; draw(); }},["돌아가기"]) ]) ]);
+ app.append(bar);
+ const wrap=el("div",{class:"scroll"}); list.forEach(w=>{ wrap.append(sheet("pre",w.pre,w), sheet("post",w.post,w)); }); app.append(wrap); }
 function csv(rows,L){ const q=v=>{ let s=String(v??""); if(/^[=+\-@]/.test(s)) s="'"+s; return '"'+s.replace(/"/g,'""')+'"'; };
  const head=["활동","학년","반","번호","제출 시각","점수","만점"].concat(L.map(b=>b.q));
  const body=rows.map(r=>[KIND[r.kind],r.grade,r.class_no,r.student_no,new Date(r.created_at).toLocaleString("ko-KR"),r.score,r.score_max].concat(L.map(b=>show(b,(r.answers||{})[b.id]))));
